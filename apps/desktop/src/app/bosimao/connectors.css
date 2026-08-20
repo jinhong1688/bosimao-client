@@ -1,0 +1,551 @@
+/* ===========================================================================
+ * E2 连接器中心（我的店铺）样式 — 只引用现有 token 体系（--color-* / --dt-*，
+ * 定义见 src/styles.css :root），不新增未定义 token。
+ * 任务卡 §2：连接器样式全放此文件，不碰 src/styles.css。
+ * 零术语呈现层：「我的店铺/接入店铺」叙事。
+ * =========================================================================== */
+
+.e2-shop-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.e2-shop-scene__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.e2-shop-scene__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  padding: 0.875rem;
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.e2-shop-scene__card:hover {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.e2-shop-scene__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.e2-shop-scene__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* E2.1 图标点亮：品牌色圆点 + 首字母简化形（未接灰占位、接入点亮高亮）。
+   E2.2 v0.1：图标本体切换为 PlatformIcon 组件（Simple Icons 字形 / 官方资源 / monogram 受控降级）。 */
+.e2-shop-scene__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-muted-foreground);
+  background-color: color-mix(in srgb, var(--color-muted) 65%, transparent);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* Simple Icons 字形/官方资源图：内部 svg/img 不参与布局尺寸计算（容器固定 28px）。 */
+.e2-shop-scene__icon > svg,
+.e2-shop-scene__icon-img {
+  display: block;
+  flex: none;
+}
+
+/* 官方资源图（official 来源）：保持官方 Logo 比例，最大 28px 内不溢出。 */
+.e2-shop-scene__icon-img {
+  object-fit: contain;
+  border-radius: 0.25rem;
+}
+
+/* 接入后点亮（品牌色 + 主色描边）。 */
+.e2-shop-scene__icon[data-connected='true'],
+.e2-shop-scene__icon--connected {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+/* Amazon 品牌色（#FF9900 橙，简化形，非商标图案）。深色前景 → 对比 8.1:1。 */
+.e2-shop-scene__icon[data-platform='amazon'] {
+  color: #1a1a1a;
+  background-color: #ff9900;
+}
+
+/* Shopify 品牌色（#95BF47 绿，简化形，非商标图案）。深色前景 → 对比 8.1:1。 */
+.e2-shop-scene__icon[data-platform='shopify'] {
+  color: #1a1a1a;
+  background-color: #95bf47;
+}
+
+/* 国内 4 平台品牌色（简化形首字母，非商标图案）。
+   前景逐平台按 WCAG AA ≥4.5:1 选定（Token 审计 #19，connectors-contrast.test.ts 守护）。 */
+.e2-shop-scene__icon[data-platform='pdd'] {
+  color: #ffffff;
+  background-color: #e02e24;
+}
+
+.e2-shop-scene__icon[data-platform='taobao'] {
+  color: #1a1a1a;
+  background-color: #ff5000;
+}
+
+.e2-shop-scene__icon[data-platform='dingtalk'] {
+  color: #1a1a1a;
+  background-color: #0089ff;
+}
+
+.e2-shop-scene__icon[data-platform='wecom'] {
+  color: #1a1a1a;
+  background-color: #07c160;
+}
+
+/* E2.2 v0.6：P1 六平台 Simple Icons 官方字形品牌色（字形着色，点亮态可辨；灰态由 --upcoming 覆盖）。
+   色值来源 = simpleicons.org 官方记录（设计 token 语义：品牌色由 platform 色表承载，非组件内裸 hex）。
+   前景逐平台按 WCAG AA ≥4.5:1 选定（Token 审计 #19）。 */
+.e2-shop-scene__icon[data-platform='tiktok-shop'] {
+  color: #000000;
+  background-color: #fe2c55;
+}
+
+.e2-shop-scene__icon[data-platform='ebay'] {
+  color: #000000;
+  background-color: #e53238;
+}
+
+.e2-shop-scene__icon[data-platform='alibaba'] {
+  color: #1a1a1a;
+  background-color: #ff6a00;
+}
+
+.e2-shop-scene__icon[data-platform='google-ads'] {
+  color: #1a1a1a;
+  background-color: #4285f4;
+}
+
+.e2-shop-scene__icon[data-platform='stripe'] {
+  color: #ffffff;
+  background-color: #635bff;
+}
+
+.e2-shop-scene__icon[data-platform='paypal'] {
+  color: #ffffff;
+  background-color: #003087;
+}
+
+/* 灰态优先于品牌色（未接平台灰占位不被品牌色覆盖，V5 克制度）。 */
+.e2-shop-scene__icon--upcoming[data-platform] {
+  color: var(--color-muted-foreground);
+  background-color: color-mix(in srgb, var(--color-muted) 65%, transparent);
+  opacity: 0.85;
+}
+
+/* 未接平台灰占位（v0.5：灰底 + 灰字，无品牌色；E2.2 v0.6：克制度加强——不喧宾夺主，V5）。 */
+.e2-shop-scene__icon--upcoming {
+  color: var(--color-muted-foreground);
+  background-color: color-mix(in srgb, var(--color-muted) 65%, transparent);
+  opacity: 0.85;
+}
+
+/* 未接平台卡片（虚线边框灰占位；禁主操作——upcoming 卡无按钮/无 onClick 主路径）。 */
+.e2-shop-scene__upcoming {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px dashed var(--color-border);
+  padding: 0.625rem 0.75rem;
+  opacity: 0.9;
+  user-select: none;
+}
+
+/* 场景包 chip（v0.5：跨境 5 场景可点入口，深度归 E2.2/E3）。 */
+.e2-shop-scene__scene-chip {
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  background-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  color: var(--color-muted-foreground);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.e2-shop-scene__scene-chip:hover {
+  color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-accent) 90%, transparent);
+}
+
+/* 接入后点亮（品牌色 + 主色描边）。 */
+.e2-shop-scene__icon[data-connected='true'] {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.e2-shop-scene__platform {
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.e2-shop-scene__scene {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted-foreground);
+}
+
+.e2-shop-scene__auth-mode {
+  font-size: 0.6875rem;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  background-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+.e2-shop-scene__capability {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted-foreground);
+}
+
+.e2-shop-scene__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 已连接：主色底（品牌绿系语义，正反馈）。 */
+.e2-shop-scene__badge--connected {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* 断线：灰底（静态中性，非错误色——错误语义由四要素文案承载）。 */
+.e2-shop-scene__badge--disconnected {
+  background-color: var(--color-muted);
+  color: var(--color-muted-foreground);
+}
+
+/* 重连中：accent 底 + 脉冲动效（与静态断线态可区分；动效克制 ≤1.5s 循环，V4）。 */
+.e2-shop-scene__badge--reconnecting {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  animation: e2-badge-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes e2-badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e2-shop-scene__badge--reconnecting {
+    animation: none;
+  }
+}
+
+/* ===========================================================================
+ * E2.4 MCP 市场区块样式（v0.2）——与自研场景卡同页分区不混层。
+ * 只引用现有 token 体系（--color-*），不新增未定义 token。
+ * =========================================================================== */
+
+.e2-mcp-market {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.e2-mcp-market__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.e2-mcp-market__search {
+  width: 100%;
+}
+
+.e2-mcp-market__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+
+.e2-mcp-market__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  padding: 0.75rem;
+  text-align: left;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.e2-mcp-market__card:hover {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+.e2-mcp-market__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.e2-mcp-market__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.e2-mcp-market__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-muted-foreground);
+  background-color: color-mix(in srgb, var(--color-muted) 65%, transparent);
+}
+
+.e2-mcp-market__icon > svg {
+  display: block;
+  flex: none;
+}
+
+.e2-mcp-market__icon-img {
+  display: block;
+  object-fit: contain;
+  border-radius: 0.25rem;
+}
+
+.e2-mcp-market__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.e2-mcp-market__desc {
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--color-muted-foreground);
+}
+
+.e2-mcp-market__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.e2-mcp-market__chip {
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  background-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+.e2-mcp-market__tools {
+  font-size: 0.625rem;
+  color: var(--color-muted-foreground);
+}
+
+.e2-mcp-market__source {
+  font-size: 0.625rem;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.e2-mcp-market__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 官方徽标：主色底（信任信号）。 */
+.e2-mcp-market__badge--official {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* 社区徽标：accent 底（限权提示语义，非错误色）。 */
+.e2-mcp-market__badge--community {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+/* 已安装徽标：muted 底（静态中性）。 */
+.e2-mcp-market__badge--installed {
+  background-color: var(--color-muted);
+  color: var(--color-muted-foreground);
+}
+
+.e2-mcp-market__install {
+  align-self: flex-start;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-primary);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background-color: transparent;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.e2-mcp-market__install:hover:not(:disabled) {
+  color: var(--color-primary-foreground);
+  background-color: var(--color-primary);
+}
+
+.e2-mcp-market__install:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.e2-mcp-market__footer {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.e2-mcp-market__empty {
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+}
+
+.e2-mcp-market__safety {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.625rem;
+  line-height: 1.5;
+  color: var(--color-muted-foreground);
+}
+
+/* E2.4（v0.3）：已安装工具技能列表（安装后出现在员工技能列表） */
+.e2-mcp-market__installed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  padding: 0.625rem 0.75rem;
+}
+
+.e2-mcp-market__installed-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.e2-mcp-market__installed-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.e2-mcp-market__installed-name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.e2-mcp-market__installed-tool {
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  color: var(--color-foreground);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.e2-mcp-market__installed-tool:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* E2.4（v0.4）：L2 社区项写工具——需确认（边框警示语义，非禁用；点击弹 confirm 对话框） */
+.e2-mcp-market__installed-tool--write {
+  border: 1px dashed color-mix(in srgb, var(--color-destructive) 60%, transparent);
+  color: var(--color-muted-foreground);
+}
+
+/* E2.4（v0.4）：写工具 confirm 对话框（mock——确认后仍走 demo 链路） */
+.e2-mcp-market__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.75rem;
+}

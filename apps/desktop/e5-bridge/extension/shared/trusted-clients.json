@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "host→MCP server TCP 面连接方身份白名单（E5.2 身份校验）。client_sha256 = SHA-256(client_id) 前置校验，必做。当前仅 native host 一个已知连接方。",
+  "clients": [
+    {
+      "client_id": "bosimao-native-host",
+      "client_sha256": "8c559a286f3bd3a64c19886cdef6defb4834fd4f929fe47e3f3fb25d3c78fb50"
+    }
+  ]
+}

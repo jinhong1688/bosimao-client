@@ -1,0 +1,5 @@
+role: qa
+harness: 1.0.0
+toolsets:
+  - qa-read
+grants: []

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; font: 13px/1.6 system-ui, sans-serif; padding: 12px; margin: 0; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #eee; }
+    .label { color: #666; }
+    .ok { color: #1a7f37; font-weight: 600; }
+    .bad { color: #cf222e; font-weight: 600; }
+    .warn { color: #9a6700; font-weight: 600; }
+    .btn { margin-top: 10px; width: 100%; padding: 8px; cursor: pointer; }
+    .hidden { display: none; }
+    #log { max-height: 140px; overflow-y: auto; background: #f6f8fa; padding: 6px; font-size: 11px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>波斯猫 Chrome 桥接</h1>
+  <div class="row"><span class="label">Host 链路</span><span id="host">—</span></div>
+  <div class="row"><span class="label">当前 Tab 白名单</span><span id="whitelist">—</span></div>
+  <div class="row"><span class="label">熔断状态</span><span id="circuit">—</span></div>
+  <div class="row"><span class="label">debugger 会话数</span><span id="sessions">—</span></div>
+  <button id="resetCircuit" class="btn hidden">人工接管后复位熔断</button>
+  <div id="log"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

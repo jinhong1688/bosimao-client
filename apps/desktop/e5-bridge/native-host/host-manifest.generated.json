@@ -1,0 +1,9 @@
+{
+  "name": "com.bosimao.bridge",
+  "description": "波斯猫 E5 Chrome 桥接 native host（本地链路，无云端透传）",
+  "path": "C:\\Users\\Administrator\\Documents\\bosimao-loop\\apps\\desktop\\e5-bridge\\native-host\\native-host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://elnmjeahekoofhdfjdbmbkidejihefbe/"
+  ]
+}

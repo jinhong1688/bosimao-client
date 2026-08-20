@@ -1,0 +1,17 @@
+# E5 bridge 模块忽略清单（PM 合入裁决 2026-08-07：构建产物不入库）
+# 构建产物：Node SEA 打包生成（native-host/build-exe.js，官方 node + postject），验证前必须先构建
+native-host/native-host.exe
+native-host/sea-prep.blob
+# e2e/安全回归测试输出与临时 profile
+evidence/
+.e2e-profile-*/
+.secreg-profile-*/
+.diag-profile-*/
+.diag2-profile-*/
+.diag-e54-*/
+.diag2-e54-*/
+*.log
+# stage 产物（dist/e5-bridge 由仓库根 .gitignore 的 apps/desktop/dist/ 覆盖，此处显式声明）
+dist/
+.dbg-tab-profile-*/
+.flake-profile-*/

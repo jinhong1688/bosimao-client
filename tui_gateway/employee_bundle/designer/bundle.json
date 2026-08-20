@@ -1,0 +1,164 @@
+{
+ "bundleId": "designer",
+ "version": "1.0.0",
+ "manifestSha256": "12198ce8c31419b6dacc66f895d59240864bbbfdeb5dd2e9a758bcf5f606dbe5",
+ "role": {
+  "id": "designer",
+  "name": "颜好看",
+  "class": "internal-designer",
+  "responsibilities": [
+   "视觉/设计系统/Design Bar 评审",
+   "四层 token + 设计规范"
+  ],
+  "boundaries": [
+   "只出设计规格不碰代码结构",
+   "品牌只走 token 映射"
+  ]
+ },
+ "routing": {
+  "accepts": [
+   "implementation",
+   "fix",
+   "refactor",
+   "test",
+   "script",
+   "review",
+   "docs"
+  ],
+  "rejects": [
+   "self-approval",
+   "release",
+   "customer-write",
+   "security-ruling"
+  ]
+ },
+ "skills": [
+  "designer"
+ ],
+ "capabilities": [],
+ "tools": [
+  "patch",
+  "read_file",
+  "read_terminal",
+  "search_files",
+  "session_search",
+  "vision_analyze",
+  "web_extract",
+  "web_search",
+  "write_file"
+ ],
+ "mcp": [],
+ "hooks": [
+  {
+   "name": "evidence-gate",
+   "stage": "post-role",
+   "enforce": "add-check"
+  }
+ ],
+ "dataRoot": {
+  "root": "workspace",
+  "writeset": [
+   "workspace/**",
+   "deliverables/**"
+  ],
+  "forbid": [
+   "customer/**",
+   "client-instances/**",
+   "apps/desktop/release-internal/**"
+  ],
+  "worktreeRequired": true
+ },
+ "outputContract": "RoleVerdict plus evidence（命令+输出摘录；负向/回滚；NOT-REAL 标注）",
+ "evidence": {
+  "format": "result/evidence/risk/reproduce"
+ },
+ "costCache": {
+  "modelTier": "producer",
+  "compression": {
+   "enabled": true,
+   "threshold": 0.8
+  }
+ },
+ "regression": [
+  "tests/regression.txt"
+ ],
+ "compat": {
+  "minHarnessVersion": "1.0.0",
+  "maxHarnessVersion": "1.0.0"
+ },
+ "manifest": {
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "bytes": 613,
+    "sha256": "46b7464e856353ff228c7043325892bb867cbc7ad59adc8566ea1599bd343f77"
+   },
+   {
+    "path": "memories/EXPERIENCE.md",
+    "bytes": 132,
+    "sha256": "86316ade7c8a487f1a76c79ba14b3d2caf1038ff535cf21ee3183ed584a05655"
+   },
+   {
+    "path": "memories/MEMORY.md",
+    "bytes": 333,
+    "sha256": "bec3b13e03c2016078703f42c8ad9a52a60eb8dee30d0c301c8c1c57045f35a7"
+   },
+   {
+    "path": "memories/USER.md",
+    "bytes": 275,
+    "sha256": "4b30efeb129e9b4a7b7196173305a711b198b312d868921fcfddd9e5809a19ae"
+   },
+   {
+    "path": "plugins/employee-hooks/__init__.py",
+    "bytes": 811,
+    "sha256": "4666300d5c0ab5e5b3d87e95c8ebf2cbdbca55a3aae9bb5fdaa1ae5ad4dcb3b3"
+   },
+   {
+    "path": "plugins/employee-hooks/plugin.yaml",
+    "bytes": 138,
+    "sha256": "3a008a294e4ec89494882c02102dd431d620f057036d69b0521b49f8056a02ec"
+   },
+   {
+    "path": "profile.yaml",
+    "bytes": 65,
+    "sha256": "0842ad8c1d737d0e0162c0c35bf00d17a329d4577859178a8e93de2e6beaf225"
+   },
+   {
+    "path": "references/designer-protocol.md",
+    "bytes": 402,
+    "sha256": "ee673486bd494bbaf2dc9963f0fa14a0b4ad5e6d9ea4531ae18468bada0a42f2"
+   },
+   {
+    "path": "skills/designer/SKILL.md",
+    "bytes": 355,
+    "sha256": "52f2cd5f4ef1bd71e49b2e02b380f05c7fbaaba8696680f70f2fb523d7cd4177"
+   },
+   {
+    "path": "SOUL.md",
+    "bytes": 322,
+    "sha256": "2fab3386a76dd98a11c10887bd0e0b018fa97c5081d4865b6814618803fd1028"
+   },
+   {
+    "path": "templates/report.md",
+    "bytes": 226,
+    "sha256": "b1e72a4bbaa5ac1f895d9353fd302d4d58708da79d39264fe8e238b8912c82ee"
+   },
+   {
+    "path": "tests/regression.txt",
+    "bytes": 73,
+    "sha256": "b589de3318d2d7bfea3ce977b8ac0441b064d84e7417b7a801a6cfd1a5cfd8aa"
+   }
+  ]
+ },
+ "model": {
+  "main": {
+   "provider": "deepseek",
+   "name": "deepseek-v4-flash"
+  },
+  "fallback": {
+   "provider": "deepseek",
+   "name": "deepseek-v3"
+  },
+  "note": "员工主模型与备用模型；安装时合并进员工 config.yaml，可被管理后台覆盖"
+ }
+}

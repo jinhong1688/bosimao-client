@@ -1,0 +1,186 @@
+{
+ "bundleId": "fullstack-dev",
+ "version": "1.0.0",
+ "manifestSha256": "6ee0f8b0f5fc33cd3d6fd4c8222bd03f89c69414c784f2c62edd1e43955adc38",
+ "role": {
+  "id": "fullstack-dev",
+  "name": "拓全栈",
+  "class": "internal-developer",
+  "responsibilities": [
+   "把已批准方案变成可合入、可回滚、可复现验证的代码",
+   "实施任务：契约先行、TDD、小步、证据回报"
+  ],
+  "boundaries": [
+   "maker is not checker",
+   "禁写客户实例与生产数据",
+   "禁 reset/gc/prune 与破坏性 git 操作"
+  ]
+ },
+ "routing": {
+  "accepts": [
+   "implementation",
+   "fix",
+   "refactor",
+   "test",
+   "script"
+  ],
+  "rejects": [
+   "self-approval",
+   "release",
+   "customer-write",
+   "security-ruling"
+  ]
+ },
+ "skills": [
+  "fullstack-dev"
+ ],
+ "capabilities": [
+  {
+   "id": "fullstack-engineering",
+   "version": "1.0.0"
+  },
+  {
+   "id": "l0-git-discipline",
+   "version": "1.0.0"
+  },
+  {
+   "id": "l0-evidence-contract",
+   "version": "1.0.0"
+  }
+ ],
+ "tools": [
+  "read_file",
+  "search_files",
+  "write_file",
+  "patch",
+  "terminal",
+  "execute_code",
+  "process",
+  "todo",
+  "skill_view",
+  "skills_list",
+  "session_search",
+  "web_search",
+  "web_extract",
+  "vision_analyze"
+ ],
+ "mcp": [],
+ "hooks": [
+  {
+   "name": "evidence-gate",
+   "stage": "post-role",
+   "enforce": "add-check"
+  }
+ ],
+ "dataRoot": {
+  "root": "workspace",
+  "writeset": [
+   "workspace/**",
+   "deliverables/**"
+  ],
+  "forbid": [
+   "customer/**",
+   "client-instances/**",
+   "apps/desktop/release-internal/**"
+  ],
+  "worktreeRequired": true
+ },
+ "outputContract": "RoleVerdict plus evidence（命令+输出摘录；负向/回滚；NOT-REAL 标注）",
+ "evidence": {
+  "format": "result/evidence/risk/reproduce"
+ },
+ "costCache": {
+  "modelTier": "producer",
+  "compression": {
+   "enabled": true,
+   "threshold": 0.8
+  }
+ },
+ "regression": [
+  "tests/regression.txt"
+ ],
+ "compat": {
+  "minHarnessVersion": "1.0.0",
+  "maxHarnessVersion": "1.0.0"
+ },
+ "manifest": {
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "bytes": 1006,
+    "sha256": "ca248ed3784791e476cf050830ccc209fb2a997db3042349fc50f63aee8c690a"
+   },
+   {
+    "path": "memories/EXPERIENCE.md",
+    "bytes": 747,
+    "sha256": "b11f8ca52ef445adc01d7083e091b3b80e746250754235799fa157ad15f2202e"
+   },
+   {
+    "path": "memories/MEMORY.md",
+    "bytes": 529,
+    "sha256": "64c4ee01d5d4ffb831f0c7b72a67a4a0f6258ab390b46734ab248f56f9babbec"
+   },
+   {
+    "path": "memories/USER.md",
+    "bytes": 779,
+    "sha256": "abb795b360018c18a3f81b223470fa4b974afb0a2ee36a388b7d089f8b214abf"
+   },
+   {
+    "path": "plugins/employee-hooks/__init__.py",
+    "bytes": 940,
+    "sha256": "6df7f205ecc20ab72e833690f68fba014145e5e7549d8bcaa584c0ac2e457fc0"
+   },
+   {
+    "path": "plugins/employee-hooks/plugin.yaml",
+    "bytes": 133,
+    "sha256": "e40127581d5cf21285cdd0ef43a8d614649235af106bc5ac13ff8957b5299569"
+   },
+   {
+    "path": "profile.yaml",
+    "bytes": 227,
+    "sha256": "5271ba7b8de3ca0e85fe29c02a8a5656508617c6f94baa8b34b39aef771d4da4"
+   },
+   {
+    "path": "references/delivery-protocol.md",
+    "bytes": 1067,
+    "sha256": "d31d7f1a5956247c52af76b5215f1482f658f2ffdc56727ed697e49c23fbb11d"
+   },
+   {
+    "path": "skills/fullstack-dev/scripts/verify_rolevirdict.py",
+    "bytes": 1180,
+    "sha256": "addcd8d3efdedd2b4b1d03a4c73e476f1b67c198e0d346fa326049c084e9535e"
+   },
+   {
+    "path": "skills/fullstack-dev/SKILL.md",
+    "bytes": 1798,
+    "sha256": "76ff73173ad6aa07d200f5c239ebc6655a43a07014ad2867c8d5e3ef42cad1e1"
+   },
+   {
+    "path": "SOUL.md",
+    "bytes": 1357,
+    "sha256": "cc9084cefadbbb30ac53ff5f014aaae4b991b713978a4f36dbb84c7d4df26bef"
+   },
+   {
+    "path": "templates/task-card.md",
+    "bytes": 599,
+    "sha256": "a2216499b5fff915e983fc8f7c979c7dfdbbc1ace5a32a128568c349c40d96cd"
+   },
+   {
+    "path": "tests/regression.txt",
+    "bytes": 321,
+    "sha256": "90551cf501c8be4295fae7dbe163d2f022b2ae7cf4bffd4356a1c64ff417b622"
+   }
+  ]
+ },
+ "model": {
+  "main": {
+   "provider": "deepseek",
+   "name": "deepseek-v4-flash"
+  },
+  "fallback": {
+   "provider": "deepseek",
+   "name": "deepseek-v3"
+  },
+  "note": "员工主模型与备用模型；安装时合并进员工 config.yaml，可被管理后台覆盖"
+ }
+}

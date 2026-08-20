@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/control-center-brand.css" />
+    <title>Control Center</title>
+  </head>
+  <body>
+    <main id="control-center-root" data-surface="control-center"></main>
+    <script type="module">
+      import { bootstrapControlCenterBrowserHost, renderControlCenterAuthRequired } from '/src/browser-host-bootstrap.mjs'
+
+      // P1-2: standalone browser entry. There is no Electron main to hand the
+      // entry an event source, so connect a real gateway event source (the
+      // same JsonRpcGatewayClient -> createControlCenterEventSource bridge the
+      // desktop host uses) and publish it on the window seam BEFORE
+      // admin-entry self-mounts; then replay the snapshot frames the
+      // connection-time emission already dropped (late mount, P1-1). When no
+      // host config is present the bootstrap returns null and the entry keeps
+      // its honest degraded loading/error behavior.
+      //
+      // P1-A gated: a gated deployment has no loopback WS credential seam, so
+      // the bootstrap mints a single-use ticket via the authenticated session
+      // cookie. If that mint 401s (missing/expired session) we render an
+      // honest sign-in prompt instead of mounting a view that would sit in
+      // loading forever.
+      const host = await bootstrapControlCenterBrowserHost()
+      if (host?.status === 'auth_required') {
+        renderControlCenterAuthRequired(document)
+      } else {
+        await import('/src/admin-entry.mjs')
+        host?.refresh?.()
+      }
+    </script>
+  </body>
+</html>

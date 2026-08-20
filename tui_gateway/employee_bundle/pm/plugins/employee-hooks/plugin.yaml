@@ -1,0 +1,5 @@
+name: employee-hooks
+description: Employee lifecycle hooks (minimal, fail-safe).
+version: 0.1.0
+author: Bosimao
+license: Proprietary

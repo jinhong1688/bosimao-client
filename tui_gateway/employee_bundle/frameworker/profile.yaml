@@ -1,0 +1,5 @@
+frameworker:
+  role: frameworker
+  harness: 1.0.0
+  toolsets: [safe]
+  grants: []

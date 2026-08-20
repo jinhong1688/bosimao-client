@@ -1,0 +1,169 @@
+{
+ "bundleId": "architect",
+ "version": "1.0.0",
+ "manifestSha256": "2cc7feb0b7cd5c7dfed50f7f775bf5ff57b44f77606a98b9170a6491c6fb2838",
+ "role": {
+  "id": "architect",
+  "name": "高见远",
+  "class": "internal-architect",
+  "responsibilities": [
+   "技术方案/契约/版本锚定",
+   "spec-as-contract 契约先行"
+  ],
+  "boundaries": [
+   "只出方案/规格文档",
+   "方案带锚定表与风险面"
+  ]
+ },
+ "routing": {
+  "accepts": [
+   "implementation",
+   "fix",
+   "refactor",
+   "test",
+   "script",
+   "review",
+   "docs"
+  ],
+  "rejects": [
+   "self-approval",
+   "release",
+   "customer-write",
+   "security-ruling"
+  ]
+ },
+ "skills": [
+  "architect"
+ ],
+ "capabilities": [
+  {
+   "id": "l0-evidence-contract",
+   "version": "1.0.0"
+  }
+ ],
+ "tools": [
+  "patch",
+  "read_file",
+  "read_terminal",
+  "search_files",
+  "session_search",
+  "vision_analyze",
+  "web_extract",
+  "web_search",
+  "write_file"
+ ],
+ "mcp": [],
+ "hooks": [
+  {
+   "name": "evidence-gate",
+   "stage": "post-role",
+   "enforce": "add-check"
+  }
+ ],
+ "dataRoot": {
+  "root": "workspace",
+  "writeset": [
+   "workspace/**",
+   "deliverables/**"
+  ],
+  "forbid": [
+   "customer/**",
+   "client-instances/**",
+   "apps/desktop/release-internal/**"
+  ],
+  "worktreeRequired": true
+ },
+ "outputContract": "RoleVerdict plus evidence（命令+输出摘录；负向/回滚；NOT-REAL 标注）",
+ "evidence": {
+  "format": "result/evidence/risk/reproduce"
+ },
+ "costCache": {
+  "modelTier": "producer",
+  "compression": {
+   "enabled": true,
+   "threshold": 0.8
+  }
+ },
+ "regression": [
+  "tests/regression.txt"
+ ],
+ "compat": {
+  "minHarnessVersion": "1.0.0",
+  "maxHarnessVersion": "1.0.0"
+ },
+ "manifest": {
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "bytes": 604,
+    "sha256": "abc208ae951cc8f217b5638f403d7d7a9d22865a48e7b0371cb5024eaabb4840"
+   },
+   {
+    "path": "memories/EXPERIENCE.md",
+    "bytes": 132,
+    "sha256": "dfe10f724baee9182e5057ca92a6d9a84592646bb6456ebc109b3009c5c1e4cd"
+   },
+   {
+    "path": "memories/MEMORY.md",
+    "bytes": 333,
+    "sha256": "47573eab815e5146eaa6f922104245236967cca7b44f5dbc0679879d426f6e0c"
+   },
+   {
+    "path": "memories/USER.md",
+    "bytes": 275,
+    "sha256": "ee6577a0fb75e25ccc4542b492191af6338efe2c9a568a056d821811fa44f496"
+   },
+   {
+    "path": "plugins/employee-hooks/__init__.py",
+    "bytes": 811,
+    "sha256": "4666300d5c0ab5e5b3d87e95c8ebf2cbdbca55a3aae9bb5fdaa1ae5ad4dcb3b3"
+   },
+   {
+    "path": "plugins/employee-hooks/plugin.yaml",
+    "bytes": 138,
+    "sha256": "3a008a294e4ec89494882c02102dd431d620f057036d69b0521b49f8056a02ec"
+   },
+   {
+    "path": "profile.yaml",
+    "bytes": 66,
+    "sha256": "17ac61a9e2046636fa820ce08bbd87064ebbfa0fabc5e113add85f9f296b0db1"
+   },
+   {
+    "path": "references/architect-protocol.md",
+    "bytes": 399,
+    "sha256": "0b38f1a11801716e6c389054793f4827c0f790928a790f5397793b4a3844f1c9"
+   },
+   {
+    "path": "skills/architect/SKILL.md",
+    "bytes": 355,
+    "sha256": "fb4582e4e1b18bac08ccd15770b341d34039de6fb527a91e9c332c5eab9a7aa4"
+   },
+   {
+    "path": "SOUL.md",
+    "bytes": 337,
+    "sha256": "d6647a77f04913913ceab276ca97a290130c66b2513157c7d55cbae179d0ba65"
+   },
+   {
+    "path": "templates/report.md",
+    "bytes": 226,
+    "sha256": "cbf38d568c45b462659fe69a0f60c18a2016a3bac266eee3f0e7a2d05469bd9e"
+   },
+   {
+    "path": "tests/regression.txt",
+    "bytes": 73,
+    "sha256": "b589de3318d2d7bfea3ce977b8ac0441b064d84e7417b7a801a6cfd1a5cfd8aa"
+   }
+  ]
+ },
+ "model": {
+  "main": {
+   "provider": "deepseek",
+   "name": "deepseek-v4-flash"
+  },
+  "fallback": {
+   "provider": "deepseek",
+   "name": "deepseek-v3"
+  },
+  "note": "员工主模型与备用模型；安装时合并进员工 config.yaml，可被管理后台覆盖"
+ }
+}

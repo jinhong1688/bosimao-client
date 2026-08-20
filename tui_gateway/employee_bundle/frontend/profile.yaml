@@ -1,0 +1,5 @@
+role: frontend
+harness: 1.0.0
+toolsets:
+  - coding
+grants: []

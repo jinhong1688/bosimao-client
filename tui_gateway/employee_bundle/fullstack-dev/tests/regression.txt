@@ -1,0 +1,3 @@
+fullstack-dev bundle regression evidence
+- verify_rolevirdict: ROLEVERDICT_OK on valid input, ROLEVERDICT_INVALID on garbage (tests/tui_gateway/test_employee_bundle.py::test_rolevirdict_validator_ok_and_reject)
+- install-gate: 7 checks + capability references + trusted anchor (tests/tui_gateway/test_employee_bundle.py)

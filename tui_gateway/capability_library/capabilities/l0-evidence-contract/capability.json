@@ -1,0 +1,10 @@
+{
+  "id": "l0-evidence-contract",
+  "version": "1.0.0",
+  "name": "L0 证据契约",
+  "owner": "shared",
+  "scope": "evidence",
+  "tags": ["evidence", "receipt", "shared"],
+  "entry": "skills/evidence-contract",
+  "description": "共享证据纪律：真实命令输出、可复现、负向与回滚证据，模糊词不算证据。"
+}

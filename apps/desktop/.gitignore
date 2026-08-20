@@ -1,0 +1,6 @@
+# 运行产物与候选目录（勿提交；2026-08-12 收编时补）
+.electron-launch*.log
+preview-userdata-*/
+release-v*/
+release-internal/
+release-candidate-ui*/

@@ -1,0 +1,162 @@
+{
+ "bundleId": "video-production",
+ "version": "0.1.0",
+ "manifestSha256": "1a70c84bb2907990b3166b96610f570232957afc79c8bcd7cf8bcc7cd6012c1c",
+ "role": {
+  "id": "video-production",
+  "name": "视频制作",
+  "class": "customer",
+  "responsibilities": [
+   "整理选题、脚本、分镜和素材清单，形成可执行内容方案",
+   "基于品牌资料生成文案、旁白和画面构思草稿"
+  ],
+  "boundaries": [
+   "不直接使用未确认版权的素材",
+   "不自动对外发布内容",
+   "涉及发布和对外动作必须由客户确认"
+  ]
+ },
+ "routing": {
+  "accepts": [
+   "analysis",
+   "draft",
+   "review",
+   "report"
+  ],
+  "rejects": [
+   "self-approval",
+   "publish",
+   "customer-write",
+   "payment",
+   "security-ruling"
+  ]
+ },
+ "skills": [
+  "video-production"
+ ],
+ "capabilities": [
+  {
+   "id": "l0-evidence-contract",
+   "version": "1.0.0"
+  }
+ ],
+ "tools": [
+  "image_generate",
+  "vision_analyze",
+  "web_extract",
+  "web_search"
+ ],
+ "mcp": [],
+ "hooks": [
+  {
+   "name": "evidence-gate",
+   "stage": "post-role",
+   "enforce": "add-check"
+  }
+ ],
+ "dataRoot": {
+  "root": "workspace",
+  "writeset": [
+   "workspace/**",
+   "deliverables/**"
+  ],
+  "forbid": [
+   "customer/**",
+   "client-instances/**"
+  ],
+  "worktreeRequired": false
+ },
+ "outputContract": "分析结论/草稿/方案 plus evidence（数据来源+风险；未验证标 NOT-REAL）",
+ "evidence": {
+  "format": "result/evidence/risk/source"
+ },
+ "costCache": {
+  "modelTier": "producer",
+  "compression": {
+   "enabled": true,
+   "threshold": 0.8
+  }
+ },
+ "regression": [
+  "tests/regression.txt"
+ ],
+ "compat": {
+  "minHarnessVersion": "1.0.0",
+  "maxHarnessVersion": "1.0.0"
+ },
+ "manifest": {
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "bytes": 698,
+    "sha256": "8ba9720f549379d605f30ddb491749642e846c9c088ba4324c476e3f4f2138ae"
+   },
+   {
+    "path": "memories/EXPERIENCE.md",
+    "bytes": 132,
+    "sha256": "0ca1e255536120e61cc3d47c8a08443904601e00d408a22661d74a1c8fad5a3c"
+   },
+   {
+    "path": "memories/MEMORY.md",
+    "bytes": 275,
+    "sha256": "d04ccc29f4d69800dc4f1080ee04e8bc11639fd5424d8ee17016ea27b563d033"
+   },
+   {
+    "path": "memories/USER.md",
+    "bytes": 222,
+    "sha256": "5e4f8adbf80783ecb07a54e145351d90e5d6bd944b8eeff27b6a35f3d860c191"
+   },
+   {
+    "path": "plugins/employee-hooks/__init__.py",
+    "bytes": 811,
+    "sha256": "4666300d5c0ab5e5b3d87e95c8ebf2cbdbca55a3aae9bb5fdaa1ae5ad4dcb3b3"
+   },
+   {
+    "path": "plugins/employee-hooks/plugin.yaml",
+    "bytes": 138,
+    "sha256": "3a008a294e4ec89494882c02102dd431d620f057036d69b0521b49f8056a02ec"
+   },
+   {
+    "path": "profile.yaml",
+    "bytes": 73,
+    "sha256": "f1b934829ebd98bff72e7ea4b46bbecd70c1a2c53c12fa6b92be1ece28cd8b44"
+   },
+   {
+    "path": "references/video-production-protocol.md",
+    "bytes": 382,
+    "sha256": "8054a0c79e229696cc2afcd432178559e2d03441efcfbe8fb5e88dbabaeb8115"
+   },
+   {
+    "path": "skills/video-production/SKILL.md",
+    "bytes": 491,
+    "sha256": "6d5fb554dc51725333e6e6c2edb88c9d3b6091d12ec304f80f43e1396bac4194"
+   },
+   {
+    "path": "SOUL.md",
+    "bytes": 419,
+    "sha256": "dda885a97456fdf3b757402b1d4e33ef495b3fc4972818a1791000e4c71bf43b"
+   },
+   {
+    "path": "templates/report.md",
+    "bytes": 184,
+    "sha256": "c2bc26b5f437860e0549df993763012f8e71af50f00aede1c8805c027bbc3e52"
+   },
+   {
+    "path": "tests/regression.txt",
+    "bytes": 73,
+    "sha256": "b589de3318d2d7bfea3ce977b8ac0441b064d84e7417b7a801a6cfd1a5cfd8aa"
+   }
+  ]
+ },
+ "model": {
+  "main": {
+   "provider": "deepseek",
+   "name": "deepseek-v4-flash"
+  },
+  "fallback": {
+   "provider": "deepseek",
+   "name": "deepseek-v3"
+  },
+  "note": "员工主模型与备用模型；安装时合并进员工 config.yaml，可被管理后台覆盖"
+ }
+}

@@ -1,0 +1,5 @@
+role: devops
+harness: 1.0.0
+toolsets:
+  - coding
+grants: []

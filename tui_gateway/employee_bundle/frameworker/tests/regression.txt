@@ -1,0 +1,3 @@
+frameworker bundle regression evidence
+- install-gate: 7 checks + capability references + trusted anchor (tests/tui_gateway/test_employee_bundle.py)
+- control-plane role resolves to safe toolset, no write tools (test_employee_bundle.py)

@@ -1,0 +1,5 @@
+role: designer
+harness: 1.0.0
+toolsets:
+  - docs
+grants: []

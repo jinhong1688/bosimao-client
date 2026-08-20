@@ -1,0 +1,10 @@
+{
+  "id": "l0-git-discipline",
+  "version": "1.0.0",
+  "name": "L0 Git 纪律",
+  "owner": "shared",
+  "scope": "repository-hygiene",
+  "tags": ["git", "discipline", "shared"],
+  "entry": "skills/git-discipline",
+  "description": "共享 git 纪律：单 Writer、精确 add、禁 reset/gc/prune、提交前查锁。"
+}

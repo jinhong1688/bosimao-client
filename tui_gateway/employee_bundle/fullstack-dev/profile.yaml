@@ -1,0 +1,7 @@
+# fullstack-dev 员工 profile 附加配置（merge 进员工 config.yaml；model/providers 由 provider 配置写入，此处不动）
+memory:
+  provider: holographic
+compression:
+  enabled: true
+  threshold: 0.5
+auxiliary: {}

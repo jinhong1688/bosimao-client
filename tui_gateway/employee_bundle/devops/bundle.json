@@ -1,0 +1,173 @@
+{
+ "bundleId": "devops",
+ "version": "1.0.0",
+ "manifestSha256": "d878d5566b44f37bb062281917daae0a4e27f8df9cce551c0dcfdddc7c2c6576",
+ "role": {
+  "id": "devops",
+  "name": "卜宕机",
+  "class": "internal-devops",
+  "responsibilities": [
+   "部署/交付/生产就绪记分卡/回滚",
+   "整包原子切换与回滚验证"
+  ],
+  "boundaries": [
+   "禁现场覆盖，固定发布流水线",
+   "回滚证据必须真实"
+  ]
+ },
+ "routing": {
+  "accepts": [
+   "implementation",
+   "fix",
+   "refactor",
+   "test",
+   "script",
+   "review",
+   "docs"
+  ],
+  "rejects": [
+   "self-approval",
+   "release",
+   "customer-write",
+   "security-ruling"
+  ]
+ },
+ "skills": [
+  "devops"
+ ],
+ "capabilities": [
+  {
+   "id": "l0-git-discipline",
+   "version": "1.0.0"
+  }
+ ],
+ "tools": [
+  "execute_code",
+  "process",
+  "read_file",
+  "read_terminal",
+  "search_files",
+  "session_search",
+  "skill_view",
+  "skills_list",
+  "terminal",
+  "todo",
+  "vision_analyze",
+  "web_extract",
+  "web_search"
+ ],
+ "mcp": [],
+ "hooks": [
+  {
+   "name": "evidence-gate",
+   "stage": "post-role",
+   "enforce": "add-check"
+  }
+ ],
+ "dataRoot": {
+  "root": "workspace",
+  "writeset": [
+   "workspace/**",
+   "deliverables/**"
+  ],
+  "forbid": [
+   "customer/**",
+   "client-instances/**",
+   "apps/desktop/release-internal/**"
+  ],
+  "worktreeRequired": true
+ },
+ "outputContract": "RoleVerdict plus evidence（命令+输出摘录；负向/回滚；NOT-REAL 标注）",
+ "evidence": {
+  "format": "result/evidence/risk/reproduce"
+ },
+ "costCache": {
+  "modelTier": "producer",
+  "compression": {
+   "enabled": true,
+   "threshold": 0.8
+  }
+ },
+ "regression": [
+  "tests/regression.txt"
+ ],
+ "compat": {
+  "minHarnessVersion": "1.0.0",
+  "maxHarnessVersion": "1.0.0"
+ },
+ "manifest": {
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "bytes": 626,
+    "sha256": "b34ac2efbce90842acab1568b9907bc8bea11f288615acf825cc43fbb19b7fa1"
+   },
+   {
+    "path": "memories/EXPERIENCE.md",
+    "bytes": 132,
+    "sha256": "8fc6132d38c120955a3dc12c35632d097f34e5862a8b056a9b3d7bfe2969e4d5"
+   },
+   {
+    "path": "memories/MEMORY.md",
+    "bytes": 333,
+    "sha256": "6a785959a810b357105c1abb285185b774b7c2af457c2d88254ff879de235b3c"
+   },
+   {
+    "path": "memories/USER.md",
+    "bytes": 275,
+    "sha256": "9589bb7924e39f5b6771f5a3292f649a4dcf873846d4642dda2c82d328a6f6f8"
+   },
+   {
+    "path": "plugins/employee-hooks/__init__.py",
+    "bytes": 811,
+    "sha256": "4666300d5c0ab5e5b3d87e95c8ebf2cbdbca55a3aae9bb5fdaa1ae5ad4dcb3b3"
+   },
+   {
+    "path": "plugins/employee-hooks/plugin.yaml",
+    "bytes": 138,
+    "sha256": "3a008a294e4ec89494882c02102dd431d620f057036d69b0521b49f8056a02ec"
+   },
+   {
+    "path": "profile.yaml",
+    "bytes": 65,
+    "sha256": "b533aa5f401ebf15a22eeaf6fc99bf3606f50f6ae4c58d383c3458b9fa6f5ee8"
+   },
+   {
+    "path": "references/devops-protocol.md",
+    "bytes": 410,
+    "sha256": "6fd6a05e1d6104157e41be881ccc8c79a017c4a5cdccdc4893525c477eec9122"
+   },
+   {
+    "path": "skills/devops/SKILL.md",
+    "bytes": 367,
+    "sha256": "1374e44fb393667fe02f2b0650bde6e5629f36d5583dbda8826460bc19601610"
+   },
+   {
+    "path": "SOUL.md",
+    "bytes": 327,
+    "sha256": "698b7eab9419bd91b580f05144462deb79971cee4b64d337bba5be06e37bb7f1"
+   },
+   {
+    "path": "templates/report.md",
+    "bytes": 226,
+    "sha256": "7c011df6db5fee4ca0cf055d85720168319f327b385c618a513165b92ca94250"
+   },
+   {
+    "path": "tests/regression.txt",
+    "bytes": 73,
+    "sha256": "b589de3318d2d7bfea3ce977b8ac0441b064d84e7417b7a801a6cfd1a5cfd8aa"
+   }
+  ]
+ },
+ "model": {
+  "main": {
+   "provider": "deepseek",
+   "name": "deepseek-v4-flash"
+  },
+  "fallback": {
+   "provider": "deepseek",
+   "name": "deepseek-v3"
+  },
+  "note": "员工主模型与备用模型；安装时合并进员工 config.yaml，可被管理后台覆盖"
+ }
+}

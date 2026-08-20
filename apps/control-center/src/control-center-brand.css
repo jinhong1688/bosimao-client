@@ -1,0 +1,275 @@
+/**
+ * Control Center brand tokens - Bosimao teal logo system.
+ *
+ * Final audit finding this addresses: "control-center 无品牌 token" - the
+ * standalone control-center projection rendered unstyled while the desktop
+ * shell (apps/desktop, abb28d3) and the client (apps/bosimao-client,
+ * d317531) were already aligned. This file is the control-center's OWN
+ * token + component layer, independent of both apps (no cross-app import),
+ * so the projection stays self-contained.
+ *
+ * Brand scale (matches desktop nousTheme presets + client design-system
+ * tokens.css):
+ *   light primary anchor  #005a3f  (--cc-brand: buttons, rings, heading accent)
+ *   dark primary          #0fb98e  (--cc-brand inside the dark scheme)
+ *   mint emphasis         #10e0b0  (--cc-mint: dark ring/focus/hover ONLY)
+ *   mint-neutral seeds    #f6faf8 / #f1f7f4  (--cc-bg / --cc-bg-sidebar)
+ *
+ * Restraint rules enforced here (designer P0 / redlines):
+ *   - mint is never a surface fill; it is defined and referenced only
+ *     inside the dark scheme block, and only for focus/ring emphasis.
+ *   - accent usage per screen <= 3: brand (primary), focus ring, status
+ *     danger (semantic). No purple/pink gradients, no emoji glyphs, no
+ *     AI-template chrome, no hardcoded colors outside the token layer.
+ */
+
+/* ---------- A1 identity + A2 structure tokens (light default) ---------- */
+:root {
+  /* Brand anchors */
+  --cc-brand: #005a3f;        /* deep teal - light primary anchor (logo) */
+  --cc-brand-hover: #004c35;
+  --cc-brand-active: #003f2b;
+  --cc-brand-focus: #b3cec5;  /* light-mode focus ring (client --interactive-focus) */
+
+  /* Mint-neutral surface seeds */
+  --cc-bg: #f6faf8;
+  --cc-bg-sidebar: #f1f7f4;
+  --cc-bg-surface: #ffffff;
+  --cc-bg-teal-xlight: #f2f7f5;
+  --cc-bg-teal-light: #e6efec;
+
+  /* Text */
+  --cc-text: #17171a;
+  --cc-text-secondary: #475569;
+  --cc-text-tertiary: #647570;
+  --cc-text-inverse: #ffffff;
+
+  /* Lines */
+  --cc-border: #dce5e2;
+  --cc-border-weak: #e5edeb;
+  --cc-border-strong: #b8d0ca;
+
+  /* Semantic status (not brand) */
+  --cc-danger: #c25450;
+  --cc-danger-surface: #fff5f4;
+  --cc-danger-border: #e9c9c7;
+  --cc-danger-text: #91413e;
+
+  /* Shape / motion */
+  --cc-radius-control: 8px;
+  --cc-radius-card: 12px;
+  --cc-focus-width: 2px;
+  --cc-duration-fast: 100ms;
+  --cc-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type */
+  --cc-font-sans: "Segoe WPC", "Segoe UI Variable", "Segoe UI", -apple-system,
+    BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --cc-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- Dark scheme: deep neutral base, bright primary, mint emphasis ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cc-brand: #0fb98e;
+    --cc-brand-hover: #2ec7a3;
+    --cc-brand-active: #0da37c;
+    --cc-brand-focus: #10e0b0;  /* mint ring (emphasis only) */
+    --cc-mint: #10e0b0;         /* mint emphasis token - focus/ring/hover only */
+    --cc-text-inverse: #00382a; /* dark primary foreground (>= 4.5:1 on #0fb98e) */
+
+    --cc-bg: #0c1210;
+    --cc-bg-sidebar: #0a100d;
+    --cc-bg-surface: #131b17;
+    --cc-bg-teal-xlight: #16211c;
+    --cc-bg-teal-light: #1a2721;
+
+    --cc-text: #ede7db;
+    --cc-text-secondary: #a9b8b2;
+    --cc-text-tertiary: #8a9992;
+
+    --cc-border: #24312b;
+    --cc-border-weak: #1c2721;
+    --cc-border-strong: #33443c;
+
+    --cc-danger: #ef6a64;
+    --cc-danger-surface: #2a1513;
+    --cc-danger-border: #4a2622;
+    --cc-danger-text: #ff9d97;
+  }
+}
+
+/* ---------- Document ---------- */
+html {
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: var(--cc-font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+#control-center-root {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 24px 32px 56px;
+  color: var(--cc-text);
+}
+
+/* ---------- Card ---------- */
+[data-surface^="control-center"] section {
+  background: var(--cc-bg-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-card);
+  padding: 24px 28px;
+}
+
+/* ---------- Typography ---------- */
+[data-surface^="control-center"] h1 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--cc-brand);
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--cc-text);
+}
+
+[data-surface^="control-center"] p {
+  margin: 10px 0;
+  color: var(--cc-text-secondary);
+}
+
+[data-surface^="control-center"] p[role="alert"] {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--cc-danger-border);
+  border-radius: var(--cc-radius-control);
+  background: var(--cc-danger-surface);
+  color: var(--cc-danger-text);
+}
+
+/* ---------- Forms ---------- */
+[data-surface^="control-center"] form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+/* ---------- Buttons ---------- */
+[data-surface^="control-center"] button {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--cc-radius-control);
+  cursor: pointer;
+  transition:
+    background-color var(--cc-duration-fast) var(--cc-ease-standard),
+    border-color var(--cc-duration-fast) var(--cc-ease-standard),
+    color var(--cc-duration-fast) var(--cc-ease-standard);
+}
+
+[data-surface^="control-center"] button[type="submit"] {
+  background: var(--cc-brand);
+  border-color: var(--cc-brand);
+  color: var(--cc-text-inverse);
+  font-weight: 600;
+}
+
+[data-surface^="control-center"] button[type="submit"]:hover {
+  background: var(--cc-brand-hover);
+  border-color: var(--cc-brand-hover);
+}
+
+[data-surface^="control-center"] button[type="submit"]:active {
+  background: var(--cc-brand-active);
+  border-color: var(--cc-brand-active);
+}
+
+[data-surface^="control-center"] button[type="button"] {
+  background: var(--cc-bg-surface);
+  border-color: var(--cc-border-strong);
+  color: var(--cc-text-secondary);
+}
+
+[data-surface^="control-center"] button[type="button"]:hover {
+  background: var(--cc-bg-teal-xlight);
+  border-color: var(--cc-brand);
+  color: var(--cc-brand);
+}
+
+[data-surface^="control-center"] button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+[data-surface^="control-center"] button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--cc-focus-width) var(--cc-bg),
+    0 0 0 calc(var(--cc-focus-width) * 2) var(--cc-brand-focus);
+}
+
+/* ---------- Inputs ---------- */
+[data-surface^="control-center"] input {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--cc-border-strong);
+  border-radius: var(--cc-radius-control);
+  background: var(--cc-bg-surface);
+  color: var(--cc-text);
+}
+
+[data-surface^="control-center"] input:focus-visible {
+  outline: none;
+  border-color: var(--cc-brand);
+  box-shadow: 0 0 0 var(--cc-focus-width) var(--cc-brand-focus);
+}
+
+[data-surface^="control-center"] input[readonly] {
+  background: var(--cc-bg-teal-xlight);
+  border-color: var(--cc-border);
+  color: var(--cc-text-secondary);
+  font-family: var(--cc-font-mono);
+}
+
+/* ---------- Lists ---------- */
+[data-surface^="control-center"] ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--cc-border-weak);
+}
+
+[data-surface^="control-center"] li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cc-border-weak);
+  color: var(--cc-text-secondary);
+}
+
+[data-surface^="control-center"] li strong {
+  color: var(--cc-text);
+  font-weight: 650;
+}
+
+[data-surface^="control-center"] [data-employee-state="empty"],
+[data-surface^="control-center"] [data-view-state="empty"] {
+  color: var(--cc-text-tertiary);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-surface^="control-center"] * {
+    transition-duration: 0.01ms !important;
+  }
+}

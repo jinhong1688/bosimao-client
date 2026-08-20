@@ -1,0 +1,166 @@
+{
+ "bundleId": "frameworker",
+ "version": "1.0.0",
+ "manifestSha256": "7399a1eb948a957490233dc57c9eccd4d63c1c80004d676388e62a22e6098465",
+ "role": {
+  "id": "frameworker",
+  "name": "框架师（控制面）",
+  "class": "control-plane",
+  "responsibilities": [
+   "任务控制与分派",
+   "门禁与证据裁决",
+   "版本裁决",
+   "独立 QA 派发与复核"
+  ],
+  "boundaries": [
+   "不执行客户交付",
+   "不直接写客户实例",
+   "不使用写工具",
+   "不代替 Owner 验收"
+  ]
+ },
+ "routing": {
+  "accepts": [
+   "control",
+   "gate",
+   "review",
+   "version-ruling",
+   "qa-dispatch"
+  ],
+  "rejects": [
+   "customer-delivery",
+   "production-write",
+   "client-instance-write"
+  ]
+ },
+ "skills": [
+  "frameworker"
+ ],
+ "capabilities": [
+  {
+   "id": "l0-git-discipline",
+   "version": "1.0.0"
+  },
+  {
+   "id": "l0-evidence-contract",
+   "version": "1.0.0"
+  }
+ ],
+ "tools": [
+  "web_search",
+  "web_extract",
+  "vision_analyze"
+ ],
+ "mcp": [],
+ "hooks": [
+  {
+   "name": "evidence-gate",
+   "stage": "post-role",
+   "enforce": "add-check"
+  }
+ ],
+ "dataRoot": {
+  "root": "workspace",
+  "writeset": [],
+  "forbid": [
+   "customer-instances/**",
+   "client-instances/**",
+   "production/**"
+  ],
+  "worktreeRequired": false
+ },
+ "outputContract": "RoleVerdict with evidence（命令+输出摘录；负向/回滚；NOT-REAL 标注）",
+ "evidence": {
+  "format": "result/evidence/risk/reproduce"
+ },
+ "costCache": {
+  "modelTier": "producer",
+  "compression": {
+   "enabled": true,
+   "threshold": 0.8
+  }
+ },
+ "regression": [
+  "tests/regression.txt"
+ ],
+ "compat": {
+  "minHarnessVersion": "1.0.0",
+  "maxHarnessVersion": "1.0.0"
+ },
+ "manifest": {
+  "files": [
+   {
+    "path": "AGENTS.md",
+    "bytes": 794,
+    "sha256": "507f34fec402d5f0552d7eda982a291f0d1a63bf97b8fb4bd5357ae935e92cc0"
+   },
+   {
+    "path": "memories/EXPERIENCE.md",
+    "bytes": 722,
+    "sha256": "d55ab8b1d617361073ac068b5b28e084f8519a6fcb299afed1e89e37bfdf2d1a"
+   },
+   {
+    "path": "memories/MEMORY.md",
+    "bytes": 489,
+    "sha256": "3efe463dafce1a6728880ad6be4552523f3542965155fd75aa574682301d0c35"
+   },
+   {
+    "path": "memories/USER.md",
+    "bytes": 847,
+    "sha256": "a217a26922e14b3099932c85104980a8708a240fa5474de6f6e4684e23fdff41"
+   },
+   {
+    "path": "plugins/employee-hooks/__init__.py",
+    "bytes": 940,
+    "sha256": "6df7f205ecc20ab72e833690f68fba014145e5e7549d8bcaa584c0ac2e457fc0"
+   },
+
+   {
+    "path": "plugins/employee-hooks/plugin.yaml",
+    "bytes": 133,
+    "sha256": "e40127581d5cf21285cdd0ef43a8d614649235af106bc5ac13ff8957b5299569"
+   },
+   {
+    "path": "profile.yaml",
+    "bytes": 82,
+    "sha256": "971b83c18cbf0cc1dab16ae13fd0839ac4d0372475be43f8bcfac406d501cef8"
+   },
+   {
+    "path": "references/control-plane-protocol.md",
+    "bytes": 1111,
+    "sha256": "da299e2f8566276f0b5e4a59314e5d288b40495e5d9e8f0fcb601c04d04a2f73"
+   },
+   {
+    "path": "skills/frameworker/SKILL.md",
+    "bytes": 1222,
+    "sha256": "c0b198ed0b9d84a97677deeba4adeb00c6501f0dca9f890055419562c4b4d40f"
+   },
+   {
+    "path": "SOUL.md",
+    "bytes": 1293,
+    "sha256": "406bb73778c2960f641f7c5156a4de63fe10b47676e2c55ece33eae997b80034"
+   },
+   {
+    "path": "templates/verdict.md",
+    "bytes": 551,
+    "sha256": "20cbe19f10e3af87da6aff90cb37269bdb06f42a1a1dd6f256cdbaf21a7e8f92"
+   },
+   {
+    "path": "tests/regression.txt",
+    "bytes": 237,
+    "sha256": "d015e9ef4447123621c61d08a8fe3bcd7ba91aeca9022df8097b29f78b0bf3dd"
+   }
+  ]
+ },
+ "model": {
+  "main": {
+   "provider": "deepseek",
+   "name": "deepseek-v4-flash"
+  },
+  "fallback": {
+   "provider": "deepseek",
+   "name": "deepseek-v3"
+  },
+  "note": "员工主模型与备用模型；安装时合并进员工 config.yaml，可被管理后台覆盖"
+ }
+}

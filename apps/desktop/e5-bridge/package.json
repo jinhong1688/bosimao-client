@@ -1,0 +1,25 @@
+{
+  "name": "bosimao-e5-bridge",
+  "version": "0.5.0-rc",
+  "private": true,
+  "type": "commonjs",
+  "description": "波斯猫 E5 Chrome 桥接：MV3 扩展 + native messaging + 自研 MCP server（零运行时依赖）。收编自 e5-proto，语义不改。",
+  "scripts": {
+    "gen-key": "node scripts/gen-extension-key.js",
+    "host:install": "node native-host/install.js",
+    "host:uninstall": "node native-host/install.js --uninstall",
+    "host:build-exe": "node native-host/build-exe.js",
+    "mcp": "node mcp-server/index.js",
+    "test-site": "node test-site/server.js",
+    "smoke": "node scripts/smoke.js",
+    "e2e": "node scripts/e2e.js",
+    "edge:policy": "node scripts/edge-policy-install.js",
+    "lint": "eslint .",
+    "test": "node scripts/run-tests.js",
+    "test:unit": "node scripts/run-tests.js --unit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

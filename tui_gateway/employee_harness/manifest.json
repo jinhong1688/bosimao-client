@@ -1,0 +1,45 @@
+{
+    "schema_version": 1,
+    "harness_version": "1.0.0",
+    "required_files": [
+        "AGENTS.md",
+        "framework/ARCHITECTURE.md",
+        "framework/knowledge/FRAMEWORK_BASELINE.md",
+        "framework/ROUTING.md",
+        "SOUL.md",
+        "workspace/EVIDENCE_FORMAT.md"
+    ],
+    "files": [
+        {
+            "path": "AGENTS.md",
+            "sha256": "9acdc6f23bbf5f897ecf18fa5b3320c6cc422568617e0e0001c9db6997628147",
+            "bytes": 1807
+        },
+        {
+            "path": "framework/ARCHITECTURE.md",
+            "sha256": "d5c730bcfad19750013e203dbcda6d74b5ebceee5a511cbbe03a2625d9fd741a",
+            "bytes": 604
+        },
+        {
+            "path": "framework/knowledge/FRAMEWORK_BASELINE.md",
+            "sha256": "a0cb9520e9c95cb28dc9350ea74249a7c5c2dc21ec260d16a67c4a3546ec26ca",
+            "bytes": 552
+        },
+        {
+            "path": "framework/ROUTING.md",
+            "sha256": "1a338b69b7f1a2df0363bb42f4e80c84b5c0bff7fcec678ddcb6f9cd6d3d7a39",
+            "bytes": 495
+        },
+        {
+            "path": "SOUL.md",
+            "sha256": "dfe105ed57055939e4e64cba717ef3e4352533f9adfd7190152cf815ff0d974b",
+            "bytes": 485
+        },
+        {
+            "path": "workspace/EVIDENCE_FORMAT.md",
+            "sha256": "d8dae32c2bd762d1ab4352af005fee1ca0b31409748055c8fdf3407af5df5df6",
+            "bytes": 308
+        }
+    ],
+    "hash_basis": "canonical-text-lf-v1"
+}

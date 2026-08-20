@@ -1,0 +1,2 @@
+role install regression
+bundle schema + role tools + mechanism landing

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "allowedTopLevel": [
+    ".venv", "venv", "acp_adapter", "agent", "assets", "cron",
+    "gateway", "hermes_cli", "locales", "optional-skills", "plugins",
+    "providers", "services", "skills", "tools", "tui_gateway",
+    "batch_runner.py", "cli.py", "hermes_bootstrap.py", "hermes_constants.py",
+    "hermes_logging.py", "hermes_state.py", "hermes_state_common.py",
+    "hermes_state_portability.py", "hermes_state_schema.py", "hermes_state_search.py",
+    "hermes_time.py", "mcp_serve.py", "model_tools.py", "run_agent.py",
+    "setup.py", "toolset_distributions.py", "toolsets.py", "trajectory_compressor.py",
+    "utils.py", "pyproject.toml"
+  ],
+  "blockedAnyLevel": [".env", ".git", ".pytest_cache", "__pycache__"],
+  "blockedRootOnly": [
+    "cache", "ledger", "logs", "memories", "sessions", "state.db", "workspace", "workspaces"
+  ],
+  "blockedSuffix": [".pyc", ".pyo", ".log"],
+  "blockedArmSuffix": true
+}

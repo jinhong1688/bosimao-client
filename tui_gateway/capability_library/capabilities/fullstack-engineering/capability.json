@@ -1,0 +1,10 @@
+{
+  "id": "fullstack-engineering",
+  "version": "1.0.0",
+  "name": "全栈工程实施",
+  "owner": "fullstack-dev",
+  "scope": "implementation",
+  "tags": ["fullstack", "coding", "tdd"],
+  "entry": "skills/fullstack-engineering",
+  "description": "拓全栈唯一能力域：把已批准方案变成可合入、可回滚、可复现验证的代码。"
+}

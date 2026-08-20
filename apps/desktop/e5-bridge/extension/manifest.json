@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "波斯猫 Chrome 桥接（E5 原型）",
+  "version": "0.1.0",
+  "description": "波斯猫 AI 产品 Chrome 桥接原型：接管真实登录会话，本地链路完成快照/截图/受限操作，无云端透传，验证码/风控自动熔断。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxWKbArwGJ9pxjaJZdQCJALW0TVRcl39Qg4py3XgoKk9cJ0MeBlWNuBzBN6Li9tnNcUmPRcYbXgmyHXArv8ke1FK3vXDEvM19eT0a86HOVdQFuH/Tv0+rn97IwLBkc3luh77wzyNLfFMjKYEd9z6MVEfuxeaoNAYjZhdt7YuZPI4efbw9WR6bhm/u0M1vdb+VOh+p6ugV4qwkkxlaWhamB1kK/5ehEx+DlnPwtPFx9O+CAcZtlmTo54LJPzKe9Aku1abaPaij539ly9siH/BpMf0JzoDe3IG4gWHJRrA4jxijjxYB2IXbRvqY2SCSZmAuVQ9rBuAR7Ieqgjoql9nHcwIDAQAB",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "nativeMessaging",
+    "debugger",
+    "cookies",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "波斯猫桥接"
+  },
+  "minimum_chrome_version": "120"
+}

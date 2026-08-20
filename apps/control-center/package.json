@@ -1,0 +1,10 @@
+{
+  "name": "@bosimao/control-center",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test ../../tests/control-center/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

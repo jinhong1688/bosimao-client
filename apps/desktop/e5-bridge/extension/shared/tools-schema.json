@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.1.0",
+  "description": "波斯猫 E5 Chrome 桥接 MCP 工具契约。L1 只读：snapshot/screenshot/dom_snapshot/query/dialog(dismiss)；L1.5 受限读：navigate（白名单+高危词+读限频，不人审）；L2 受限写：click/fill/tab/form（仅测试站点 + 人审 + 限频 + 高危拦截）。",
+  "tools": {
+    "browser_snapshot": {
+      "description": "读取当前已登录页面的结构化快照（Accessibility 树过滤后的交互节点 + element refs）。L1 只读。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer", "description": "目标 tab，缺省用当前活动 tab" },
+          "paged": { "type": "boolean", "default": true, "description": "是否分页" },
+          "pageSize": { "type": "integer", "default": 200, "minimum": 10, "maximum": 500, "description": "每页节点数" },
+          "offset": { "type": "integer", "default": 0, "description": "分页偏移" },
+          "includeScreenshot": { "type": "boolean", "default": false, "description": "附带小图预览（省 token 默认关）" },
+          "maxNodes": { "type": "integer", "default": 400, "description": "AX 交互节点过滤上限" }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string" },
+          "title": { "type": "string" },
+          "userInfo": { "type": "array", "description": "登录态可见用户信息（昵称/账号栏候选）" },
+          "nodes": { "type": "array", "description": "[{ ref, role, name, value, selected, checked }]" },
+          "paging": { "type": "object", "properties": { "total": { "type": "integer" }, "offset": { "type": "integer" }, "nextOffset": { "type": ["integer", "null"] } } },
+          "snapshotId": { "type": "string", "description": "当前快照 id（ref 缓存键）" },
+          "warn": { "type": ["string", "null"], "description": "兜底/降级提示" }
+        }
+      }
+    },
+    "browser_screenshot": {
+      "description": "截取当前已登录页面（可见区域）。L1 只读。返回 base64 图片。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer", "description": "目标 tab，缺省用当前活动 tab" },
+          "format": { "type": "string", "enum": ["jpeg", "png"], "default": "jpeg" },
+          "quality": { "type": "integer", "default": 70, "minimum": 10, "maximum": 100, "description": "jpeg 质量（省体积）" },
+          "maxWidth": { "type": "integer", "default": 1200, "description": "降采样最大宽度" },
+          "fullPage": { "type": "boolean", "default": false, "description": "全页截图（MVP 建议 false，长页可能超帧）" }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "imageBase64": { "type": "string", "description": "base64 编码图片（URL 可直接用 data:image/jpeg;base64,...）" },
+          "mime": { "type": "string" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" }
+        }
+      }
+    },
+    "browser_click": {
+      "description": "按 element ref 点击。L2 受限写：仅测试站点 + 人工确认 + 限频；高危词命中硬拦截。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer" },
+          "ref": { "type": "string", "description": "snapshot 返回的 e<seq> 或 dom_snapshot/query 返回的 d<seq> ref" },
+          "snapshotId": { "type": "string", "description": "ref 所属快照 id（防陈旧 ref）" },
+          "confirmToken": { "type": "string", "description": "人工确认 token（browser_confirm 批准后填写）" }
+        },
+        "required": ["ref"]
+      }
+    },
+    "browser_fill": {
+      "description": "向表单输入值。L2 受限写：仅测试站点 + 人工确认 + 限频；高危动作硬拦截。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer" },
+          "ref": { "type": "string" },
+          "snapshotId": { "type": "string" },
+          "value": { "type": "string", "description": "输入内容" },
+          "confirmToken": { "type": "string" }
+        },
+        "required": ["ref", "value"]
+      }
+    },
+    "browser_list_tabs": {
+      "description": "列出当前窗口 tabs（url 脱敏展示域名）。L1 只读。",
+      "inputSchema": { "type": "object" }
+    },
+    "browser_status": {
+      "description": "查询桥接连接状态 / 熔断状态 / 白名单 / 限频余量 / 能力协商 / 双路快照状态。L1 只读。",
+      "inputSchema": { "type": "object" },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "connected": { "type": "integer" },
+          "circuit": { "type": ["object", "null"] },
+          "whitelist": { "type": "array" },
+          "rateLimit": { "type": "object" },
+          "capabilities": { "type": "array", "description": "能力协商：navigate/tab/dom/query/form/dialog_dismiss" },
+          "snapshots": { "type": "object", "description": "双路快照各最新一份：{ ax: {snapshotId,url,count}, dom: {...} }" }
+        }
+      }
+    },
+    "browser_confirm": {
+      "description": "人工确认写操作（P5-⑥）。写工具首次调用返回 PENDING_CONFIRM + token，人工批准后带 token 重试。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "token": { "type": "string", "description": "PENDING_CONFIRM 返回的 token" },
+          "approve": { "type": "boolean", "description": "true=批准执行" }
+        },
+        "required": ["token", "approve"]
+      }
+    },
+    "browser_navigate": {
+      "description": "导航（goto/back/forward/reload）。L1.5 受限读：目标 URL 必过白名单+高危词+读限频，不挂人审。goto/reload 完成后等待页面 load 事件（≤15s）才返回。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer", "description": "目标 tab，缺省用当前活动 tab" },
+          "action": { "type": "string", "enum": ["goto", "back", "forward", "reload"], "description": "导航动作" },
+          "url": { "type": "string", "description": "goto 目标 URL（必过白名单+高危词）" },
+          "timeoutMs": { "type": "integer", "default": 15000, "minimum": 1000, "maximum": 30000, "description": "D1：等待 load 超时（含 back/forward/reload）" }
+        },
+        "required": ["action"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "url": { "type": "string", "description": "导航后当前 url" },
+          "title": { "type": "string" },
+          "loadState": { "type": "string", "enum": ["load", "timeout"], "description": "D1：load 达成或超时（超时仍返回，warn 提示）" },
+          "warn": { "type": ["string", "null"], "description": "load 超时/导航异常提示" }
+        }
+      }
+    },
+    "browser_tab": {
+      "description": "多 tab 管理（new/get/selected/list/close）。new 写限频不人审；close 写人审（目标 tab 必须先经 get 解析 url 过白名单）；get/selected/list 只读。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer", "description": "目标 tab（get/close 必填）" },
+          "action": { "type": "string", "enum": ["new", "get", "selected", "list", "close"] },
+          "confirmToken": { "type": "string", "description": "close 的人审 token（首次调用返回 PENDING_CONFIRM）" }
+        },
+        "required": ["action"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "tabId": { "type": ["integer", "null"] },
+          "url": { "type": ["string", "null"], "description": "完整 url（MCP 侧记账用，展示层脱敏）" },
+          "title": { "type": ["string", "null"] },
+          "allowed": { "type": "boolean", "description": "扩展侧白名单判定（get/list 每项带）" },
+          "tabs": { "type": "array", "description": "list 输出：[{id, active, windowId, url, origin(脱敏), allowed}]" }
+        }
+      }
+    },
+    "browser_dom_snapshot": {
+      "description": "DOM 第二路快照（AX 兜底）：可见可交互 DOM 节点 + d<seq> refs。L1 只读。与 browser_snapshot（AX e<seq>）互补不重复，ref 前缀分离。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer" },
+          "paged": { "type": "boolean", "default": true },
+          "pageSize": { "type": "integer", "default": 200, "minimum": 10, "maximum": 500 },
+          "offset": { "type": "integer", "default": 0 },
+          "maxNodes": { "type": "integer", "default": 400, "description": "交互节点过滤上限（对齐 AX 快照）" },
+          "includeText": { "type": "boolean", "default": false, "description": "附带可见文本（默认关省 token）" }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string" },
+          "source": { "type": "string", "enum": ["dom"], "description": "D6：快照来源标记（与 AX 快照区分）" },
+          "nodes": { "type": "array", "description": "[{ ref: 'd<seq>', tag, role, name, value, checked, selected, disabled }]" },
+          "paging": { "type": "object", "properties": { "total": { "type": "integer" }, "offset": { "type": "integer" }, "nextOffset": { "type": ["integer", "null"] } } },
+          "snapshotId": { "type": "string", "description": "DOM 快照 id（独立命名空间 dom-<id>，防与 AX snapshotId 混淆）" },
+          "truncated": { "type": "boolean", "description": "超出帧 guard 截断标记" },
+          "warn": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "browser_query": {
+      "description": "选择器定位（DOM 第二路）+ 轻量读值。L1 只读。selector 仅支持受限语法（role/text/label/placeholder/testid/css 简写 + index，'|' 分隔），禁任意 JS。返回 d<seq> ref 可复用 click/fill/form。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer" },
+          "selector": { "type": "string", "description": "受限选择器，如 role:button|text:提交|css:.btn-submit|testid:sku-1|index:2（'|' 分隔）" },
+          "read": { "type": "string", "enum": ["attr", "text", "visible", "enabled", "value"], "description": "D8：轻量读值，五选一（不传=只定位）" },
+          "attr": { "type": "string", "description": "read=attr 时的属性名" },
+          "timeoutMs": { "type": "integer", "default": 5000 }
+        },
+        "required": ["selector"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "matchCount": { "type": "integer", "description": "匹配元素数（D8：count 语义并入）" },
+          "ref": { "type": ["string", "null"], "description": "首个匹配的 d<seq> ref（可传 click/fill/form）" },
+          "readResult": { "type": ["string", "boolean", "null"], "description": "D8：read 字段结果（attr/text/value→string；visible/enabled→boolean）" },
+          "snapshotId": { "type": "string", "description": "ref 所属 DOM 快照 id（防陈旧）" }
+        }
+      }
+    },
+    "browser_dialog": {
+      "description": "JS 对话框处理（D2 首期最小版）。只支持 dismiss（拒绝弹窗=无副作用=只读语义）；accept/prompt 留 E5.4（写语义需高危词+人审）。弹窗 message 必过高危词检查，命中则熔断告警。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer" },
+          "action": { "type": "string", "enum": ["dismiss", "get"] },
+          "timeoutMs": { "type": "integer", "default": 5000, "description": "等待弹窗出现超时" }
+        },
+        "required": ["action"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "found": { "type": "boolean", "description": "是否检测到弹窗" },
+          "type": { "type": ["string", "null"], "enum": ["alert", "confirm", "prompt", "beforeunload", null] },
+          "messageMasked": { "type": ["string", "null"], "description": "弹窗文本（mask 后返回，不进日志原文）" },
+          "actionTaken": { "type": ["string", "null"], "enum": ["dismissed", "none", null] }
+        }
+      }
+    },
+    "browser_form": {
+      "description": "表单多样性操作（select/check/upload）。L2 受限写：写人审 + 写限频 + 高危词（selectValue/filePath 字段）；upload 额外路径白名单（仅 BOSIMAO_UPLOAD_DIR 内文件，双端 realpath 归一化校验，≤50MB）。只支持原生 <input type=\"file\">，自定义上传控件不支持。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tabId": { "type": "integer" },
+          "action": { "type": "string", "enum": ["select", "check", "upload"] },
+          "ref": { "type": "string", "description": "目标元素 ref（e<seq> 或 d<seq>，来自任一快照）" },
+          "snapshotId": { "type": "string", "description": "ref 所属快照 id（防陈旧）" },
+          "selectValue": { "type": "string", "description": "select：目标选项 value/label（高危词检查字段）" },
+          "checked": { "type": "boolean", "description": "check：true=勾选 false=取消（节点名走扩展侧高危词）" },
+          "filePath": { "type": "string", "description": "upload：本地绝对路径（双端 realpath 归一化 + 白名单目录 + 大小上限 + 敏感文件词表）" },
+          "confirmToken": { "type": "string" }
+        },
+        "required": ["action", "ref"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "action": { "type": "string" },
+          "applied": { "type": "boolean", "description": "select 后读取选中值核对 / check 后读取 checked 核对（D8 读值联动验收 E）" },
+          "upload": { "type": ["object", "null"], "properties": { "fileName": { "type": "string", "description": "文件名（mask 路径）" }, "size": { "type": "integer" } } }
+        }
+      }
+    },
+    "file_restore": {
+      "description": "从 .modify_backup 恢复被修改/删除的文件。白名单外路径或跨会话恢复必须人工确认。写人审 + 写限频 + 高危词（path 字段）；恢复目标必须等于原备份路径。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "原文件绝对路径（待恢复目标；必须等于备份时的原路径）" },
+          "version": { "type": "integer", "description": "可选：备份版本号（缺省=最新）" },
+          "sessionId": { "type": "string", "description": "可选：备份所属会话 ID（缺省=当前会话；跨会话必须显式传入 + 走人审）" }
+        },
+        "required": ["path"]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "restored": { "type": ["object", "null"], "properties": {
+            "path": { "type": "string" },
+            "version": { "type": "integer" },
+            "hash": { "type": "string", "description": "恢复后文件 SHA-256（与备份 meta.contentHash 一致断言）" },
+            "backupId": { "type": "string" }
+          } }
+        }
+      }
+    }
+  }
+}
